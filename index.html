@@ -3,27 +3,45 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Coming soon</title>
-  <style>
-    body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center;
-           font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: #f6f4ef; color: #1d1d1b; text-align: center; padding: 24px; box-sizing: border-box; }
-    h1 { font-size: 2rem; margin: 0 0 12px; }
-    p { margin: 4px 0; color: #55524a; }
-    footer { position: fixed; bottom: 12px; font-size: 0.85rem; color: #8a867c; }
-  </style>
+  <title>Easy Bus</title>
+  <link rel="stylesheet" href="style.css?v=1">
 </head>
 <body>
-  <h1 id="title">Coming soon</h1>
-  <p>This app is being built spec-first.</p>
-  <p>Read the plan in SPEC.md on GitHub.</p>
-  <footer id="version">Not started</footer>
-  <script>
-    // Shows the repo name from the web address, so nobody needs to edit this file.
-    var name = (location.pathname.split('/').filter(Boolean)[0] || '').replace(/[-_]+/g, ' ');
-    if (name) {
-      document.getElementById('title').textContent = 'Coming soon: ' + name;
-      document.title = 'Coming soon: ' + name;
-    }
-  </script>
+  <div class="app">
+    <header class="app-header">
+      <h1>Easy Bus</h1>
+      <p class="subtitle">Find your bus and timings from your saved notebook.</p>
+    </header>
+
+    <main>
+      <section class="card" aria-labelledby="search-heading">
+        <h2 id="search-heading">Find a bus</h2>
+        <form id="search-form" class="search-form" novalidate>
+          <div class="field">
+            <label for="from-stop">Starting stop</label>
+            <input id="from-stop" name="fromStop" type="text" placeholder="Example: Ukkadam" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="to-stop">Destination</label>
+            <input id="to-stop" name="toStop" type="text" placeholder="Example: CIT" autocomplete="off">
+          </div>
+          <button type="submit" class="btn btn-primary">Search</button>
+        </form>
+        <p id="search-message" class="status-message" aria-live="polite"></p>
+      </section>
+
+      <section class="card" aria-labelledby="buses-heading">
+        <div class="section-head">
+          <h2 id="buses-heading">Saved buses</h2>
+          <span id="bus-count" class="count-badge">0</span>
+        </div>
+        <div id="bus-list" class="bus-list"></div>
+      </section>
+    </main>
+
+    <footer id="version">Part 1</footer>
+  </div>
+
+  <script src="app.js?v=1"></script>
 </body>
 </html>
