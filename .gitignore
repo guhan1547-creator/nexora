@@ -1,0 +1,16 @@
+/*
+!/.gitignore
+!/.nojekyll
+!/.agents/
+!/.agents/**
+!/AGENTS.md
+!/README.md
+!/RUBRIC.md
+!/SPEC-TEMPLATE.md
+!/SPEC.md
+!/TASKS.md
+!/TESTER.md
+!/VERIFY.md
+!/index.html
+!/style.css
+!/app.js
